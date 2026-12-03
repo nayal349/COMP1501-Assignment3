@@ -20,7 +20,6 @@ import mru.tsc.model.Toy;
  * Creates the Remove Toys tab for the Toy Store application.
  * This tab allows users to view the current toy inventory and
  * remove a toy by entering its serial number.
- *
  * @author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
  * @version 2.5
  */
@@ -38,10 +37,19 @@ public class RemoveToyTab {
 
     @FXML
     private ListView<Toy> toyList;
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     /**
      * Creates a RemoveToyTab using the existing ToyStoreController.
-     *
      * @param controller the controller used to manage the toy inventory
      */
     public RemoveToyTab(ToyStoreController controller) {
@@ -85,6 +93,14 @@ public class RemoveToyTab {
         return tab;
     }
 
+    
+    
+    
+    
+    
+    
+    
+    
     /**
      * Runs after the FXML components have been connected.
      * Loads the current toy inventory into the ListView.
@@ -116,6 +132,15 @@ public class RemoveToyTab {
         });
     }
 
+    
+    
+    
+    
+    
+    
+    
+    
+    
     /**
      * Handles the Remove Toy button.
      * Uses the existing Assignment 2 controller methods
@@ -182,6 +207,12 @@ public class RemoveToyTab {
         }
     }
 
+    
+    
+    
+    
+    
+    
     /**
      * Displays an alert message to the user.
      *
