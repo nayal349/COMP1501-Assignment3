@@ -2,7 +2,6 @@ Course: COMP1501
 Project: Toy Store Company Inventory Management System
 
 
-
 Authors: Mohamed El Hassen, Pushkar, Nathan
 
 Description
