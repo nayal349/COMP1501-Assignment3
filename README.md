@@ -1,64 +1,71 @@
-# Toy Store Company — Assignment 2
+# Toy Store Company - Assignment 3
 
-**Course:** COMP 1502  
-**Authors:** Mohamed El Hassen, Nathan, Pushkar
+Course: COMP 1502  
+Group: 5  
+Authors: Mohamed El Hassen, Nathan, Pushkar
 
 ## Overview
 
-Toy Store Company is a Java console-based inventory management application. It loads toy records from a semicolon-delimited text file and provides menus for searching, purchasing, adding, and removing toys.
+Toy Store Company is a JavaFX application for managing a toy store's inventory. It lets users search for toys, buy toys, add new toys, and remove toys through a graphical interface.
 
 ## Features
 
-- Search inventory by serial number, partial toy name, or toy type.
-- Purchase a toy and decrease its available stock by one.
-- Add new toys with input validation, including duplicate serial number checks.
-- Remove toys from inventory.
-- Suggest gifts using optional age, toy type, and price filters.
-- Save inventory changes to `res/toys.txt` when exiting.
+- Search for toys by serial number, name, or type.
+- View search results in the application.
+- Purchase toys and update their available stock.
+- Add toys to the inventory.
+- Remove toys using their serial numbers.
+- Get gift suggestions.
+- Save inventory changes to "res/toys.txt".
+- Check for errors such as negative toy prices and invalid player numbers for board games.
 
-## Object-oriented design
+## Toy categories
 
-The abstract `Toy` superclass contains common toy attributes. Four subclasses represent specific toy categories:
+The application uses an abstract "Toy" class and four toy categories:
 
-- `Figure` — classification
-- `Animal` — material and size
-- `Puzzle` — puzzle type
-- `BoardGame` — minimum/maximum players and designers
+- Figure :- includes a classification.
+- Animal :- includes material and size.
+- Puzzle :- includes a puzzle type.
+- BoardGame :- includes minimum and maximum players and designers.
 
-The `ToyStoreController` handles inventory operations, while `ToyStoreMenu` handles console interaction. Custom exceptions include `InvalidPriceException` and `InvalidPlayersException`.
+The ToyStoreController manages the inventory. The view package contains the JavaFX screens. Custom exceptions include InvalidPriceException and InvalidPlayersException.
+
+## Main class
+
+mru.tsc.application.App
+
+## Inventory file
+
+res/toys.txt
 
 ## Project structure
-
-```text
 src/
   mru/tsc/application/   App.java
   mru/tsc/controller/    ToyStoreController.java
   mru/tsc/exceptions/    InvalidPriceException.java, InvalidPlayersException.java
   mru/tsc/model/         Toy.java, Figure.java, Animal.java, Puzzle.java, BoardGame.java
-  mru/tsc/view/          ToyStoreMenu.java
-res/                     toys.txt
-doc/                     Generated Javadoc
-```
+  mru/tsc/view/          JavaFX view classes
+test/                    JUnit test classes
+res/                     toys.txt and other resources
+lib/                     External libraries
+doc/                     Generated JavaDoc
+bin/                     Compiled files
 
-JUnit tests are included in the project's test source folder.
+## Running the application in Eclipse
 
-## Running the application
+1. Import the project into Eclipse as a Java project.
+2. Make sure "res/toys.txt" is in the project's "res" folder.
+3. Make sure JavaFX is set up correctly in the project.
+4. Run "mru.tsc.application.App" as a Java Application.
+5. Make sure the project's root folder is used as the working directory so the application can find res/toys.txt.
 
-1. Import the project into **Eclipse** as a Java project.
-2. Make sure `res/toys.txt` exists and the working directory is the **project root**.
-3. Run `mru.tsc.application.App` as a **Java Application**.
-4. Use the console menu. Select **Save & Exit** to write changes back to `res/toys.txt`.
+## Documentation and tests
 
-> **Note:** The application reads and writes `res/toys.txt` relative to its working directory. Keep a backup of the original inventory file before testing modifications.
-
-## Documentation and testing
-
-- **Javadoc:** Open `doc/index.html` in a browser.
-- **Unit tests:** Run the project's JUnit tests from Eclipse.
+- **JavaDoc:** Open "doc/index.html" in a browser after generating the documentation.
+- **JUnit tests:** The test classes are in the "test" source folder. Run them from Eclipse using **Run As → JUnit Test**.
 
 ## Contributors
 
-Mohamed: the model package, and controller, javadoc
-Nathan: Exceptions package, view package, junit
-Pushkar: bug fixes, javadoc
-
+- Mohamed El Hassen
+- Nathan
+- Pushkar

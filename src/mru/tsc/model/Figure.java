@@ -4,6 +4,9 @@ package mru.tsc.model;
  * Represents a figure toy in the Toy Store Company inventory.
  * Extends the Toy class and includes an additional attribute
  * for the figure's classification.
+ *@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
+
  */
 public class Figure extends Toy {
 

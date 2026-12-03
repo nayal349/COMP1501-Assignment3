@@ -9,6 +9,11 @@ import javafx.scene.control.TabPane;
 import javafx.scene.control.Tab;
 import mru.tsc.controller.*;
 
+/*
+ *@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
+
+ */
 public class ToyStoreGUI extends Application{
 	private ToyStoreController controller;
 	public static void main(String []args) {

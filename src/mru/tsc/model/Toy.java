@@ -5,6 +5,9 @@ package mru.tsc.model;
  * Represents a general toy in the Toy Store Company inventory.
  * This abstract class contains the common attributes and methods
  * shared by Figure, Animal, Puzzle, and BoardGame objects.
+ * @author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
+
  */
 public abstract class Toy {
 

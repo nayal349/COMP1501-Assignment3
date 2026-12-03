@@ -3,7 +3,6 @@
 3066990646;Horse;Gamescape;165.61;1;7;Wooden;L
 5726898779;Pocket Cube;Game Orc;42.83;1;4;M
 3015547049;Dove;Game Zombie;24.55;2;9;Wooden;S
-1147205649;Ninja Turtles;Gamezoid;46.15;10;6;A
 4863437054;Logic puzzle;Game Shadow;265.62;11;4;T
 6114587612;Morpion solitaire;Game Rush;47.89;5;6;L
 4774316121;Snake cube;Game Sensor;184.21;9;3;C
@@ -22,7 +21,6 @@
 6045331143;Computer puzzle game;Game Survival;98.77;13;4;T
 5645765685;Ball-in-a-maze puzzle;Game Zombie;206.65;9;2;C
 8947640910;Exploding Kittens;Game Pixel;73.07;9;3;2-4;Haniya Woodley,Ruairidh Larsen
-1167480102;Transformers;Game Zombie;9.41;10;9;H
 9258568559;Jenga;Game Reboot;49.34;10;7;2-7;Maryam Mcdonnell,Shanaya Walter
 2804598463;Kangaroo;Gamefluent;289.37;14;6;Wooden;S
 5239019250;Nob Yoshigahara Puzzle Design Competition;Game Zombie;67.20;5;3;M
@@ -219,7 +217,6 @@
 8085889603;1313 Dead End Drive;Game Zombie;43.54;10;10;1-5;Marshall Swanson,Mylie Campbell
 3737738613;Deer;Game Pixel;182.28;5;8;Fabric;L
 7596463022;Strange Synergy;Gamefluent;80.41;6;7;1-7;Milla Baxter,Harpreet Reilly
-3337731148;Rabbit;Gameado;63.90;12;7;Fabric;S
 1396272830;Power Rangers;Game Mach;277.40;12;5;A
 1778180329;George Washington;Gamegenix;192.31;12;8;H
 4662861666;Acrostic;Game Pixel;70.84;11;9;T

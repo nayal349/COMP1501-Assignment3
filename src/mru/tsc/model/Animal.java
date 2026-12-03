@@ -5,6 +5,8 @@ package mru.tsc.model;
  * Represents an animal toy in the Toy Store Company inventory.
  * Extends the Toy class and includes additional attributes
  * for the animal's material and size.
+ *@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
  */
 public class Animal extends Toy {
 

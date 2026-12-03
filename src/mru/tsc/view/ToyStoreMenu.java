@@ -10,7 +10,10 @@ import mru.tsc.exceptions.InvalidPlayersException;
 
 /**
  * Shows the menus and handles user choices.
+ *@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
  */
+
 public class ToyStoreMenu {
 
     private Scanner input;

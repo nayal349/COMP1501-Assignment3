@@ -15,7 +15,11 @@ import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.ListView;
+/*
+ *@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
 
+ */
 public class HomeTab {
 	
 	

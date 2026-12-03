@@ -5,6 +5,9 @@ package mru.tsc.model;
  * Represents a board game in the Toy Store Company inventory.
  * Extends the Toy class and includes additional attributes
  * for the minimum and maximum number of players and designers.
+ *@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
+
  */
 public class BoardGame extends Toy {
 

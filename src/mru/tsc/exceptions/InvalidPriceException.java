@@ -3,6 +3,8 @@ package mru.tsc.exceptions;
 /**
  * Represents an exception that occurs when a toy is assigned
  * a negative price.
+ *@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
  */
 public class InvalidPriceException extends Exception {
 

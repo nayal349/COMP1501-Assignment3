@@ -5,6 +5,9 @@ package mru.tsc.model;
  * Represents a puzzle toy in the Toy Store Company inventory.
  * Extends the Toy class and includes an additional attribute
  * for the type of puzzle.
+ * @author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
+
  */
 public class Puzzle extends Toy {
 

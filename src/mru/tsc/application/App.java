@@ -7,6 +7,8 @@ import mru.tsc.view.*;
 /**
 * Main class of the Toy Store Company.
 * Runs the application.
+*@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+*@version 1
 */
 public class App {
 

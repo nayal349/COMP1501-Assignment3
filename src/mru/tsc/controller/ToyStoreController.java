@@ -14,6 +14,8 @@ import java.io.PrintWriter;
  * Manages the inventory for the Toy Store Company.
  * Loads toy records from a file and stores Figure, Animal,
  * Puzzle, and BoardGame objects in a single ArrayList.
+ *@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ *@version 1
  */
 public class ToyStoreController {
 
