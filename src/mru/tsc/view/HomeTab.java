@@ -4,18 +4,34 @@ import javafx.scene.control.Tab;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import mru.tsc.model.Toy;
 
 import javafx.scene.control.RadioButton;
 import javafx.geometry.Pos;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
 import javafx.scene.control.ToggleGroup;
-
+import javafx.scene.control.ListView;
 
 public class HomeTab {
 	
+	
 	private  ToyStoreController controller;
+	
+	private ListView <Toy> toyList;
+
+	private TextField searchFieldSerialNumber;
+	private TextField searchFieldName;
+	
+	private ComboBox <String> combobox;
+	
+	private RadioButton searchBySerialNumber;
+	private RadioButton  searchByName;
+	private RadioButton  searchByType;
+	
 	
 	public HomeTab (ToyStoreController controller) {
 		this.controller = controller;
@@ -29,9 +45,9 @@ public class HomeTab {
 		BorderPane borderpane = new BorderPane();
 		
 		
-		RadioButton searchBySerialNumber = new RadioButton("Serial Number");
-		RadioButton  searchByName = new RadioButton("Name");
-		RadioButton  searchByType = new RadioButton("Type");
+		searchBySerialNumber = new RadioButton("Serial Number");
+		searchByName = new RadioButton("Name");
+		searchByType = new RadioButton("Type");
 		
 		ToggleGroup searchBy  = new ToggleGroup ();
 		
@@ -47,9 +63,9 @@ public class HomeTab {
 		//Input fields 
 		//Search by Serial Number
 		
-		Label serialNumberLabel = new Label ("Serial Number");
+		Label serialNumberLabel  = new Label ("Serial Number");
 		
-		TextField searchFieldSerialNumber = new TextField();
+		searchFieldSerialNumber = new TextField();
 		
 		searchFieldSerialNumber.setPromptText("Enter Serial Number");
 		
@@ -58,16 +74,19 @@ public class HomeTab {
 		
 		Label nameLabel = new Label ("Name");
 		
-		TextField searchFieldName = new TextField();
+		searchFieldName = new TextField();
 		
 		searchFieldName.setPromptText("Enter Name");
 		
 		// Search by Type
 		
 		Label typeLabel = new Label ("Type");
-		ComboBox <String> combobox = new ComboBox();
+		combobox = new ComboBox();
 		
-		combobox.getItems().addAll("Animal", "Board Game", "Figure", "Puzzle");
+		
+		
+		
+		combobox.getItems().addAll("Figure", "Animal", "Puzzle", "Board Game");
 		combobox.setPromptText("Select Type");
 		
 		
@@ -89,12 +108,39 @@ public class HomeTab {
 		inputGrid.add(typeLabel, 0, 2);
 		inputGrid.add(combobox, 1, 2);
 		
+		//ListView for the Toys
+		toyList = new ListView<>();
+		toyList.setPrefHeight(400);
+		toyList.setPrefWidth(500);
+		
+		toyList.getItems().addAll(controller.getToys());
+		
+		//Clear, search and buy button
+		Button searchButton = new Button("Search");
+		Button clearButton = new Button("Clear");
+		Button buyButton = new Button("Buy");
+		
+		//event handler to setOn when clear is clicked
+		clearButton.setOnAction(e -> handleClear());
+		
+		//event handler to setOn when search is clicked
+		searchButton.setOnAction(e -> handleSearch());
+		
+		//event handler to setOn when buy is clicked
+		buyButton.setOnAction(e -> handleBuy());
 		
 		
+		HBox buttonLayout = new HBox(10, searchButton, clearButton);
 		
-		VBox vbox =new VBox (10, searchInventory, searchBySerialNumber, searchByName, searchByType, inputGrid);
+		buttonLayout.setAlignment(Pos.CENTER);
+		
+		VBox resultLayout = new VBox(10,toyList, buyButton);
+		resultLayout.setAlignment(Pos.CENTER);
+		
+		VBox vbox =new VBox (10, searchInventory, searchBySerialNumber, searchByName, searchByType, inputGrid, buttonLayout);
 		borderpane.setTop(header);
 		borderpane.setLeft(vbox);
+		borderpane.setCenter(resultLayout);
 		
 		
 		borderpane.setAlignment(header, Pos.CENTER);
@@ -103,6 +149,78 @@ public class HomeTab {
 		
 		tab.setClosable(false);
 		return tab;
+	}
+	public void handleClear() {
+		searchFieldSerialNumber.clear();
+		searchFieldName.clear();
+		combobox.getSelectionModel().clearSelection();
+		toyList.getItems().clear();
+		
+		searchBySerialNumber.setSelected(true);
+		
+	}
+	public void handleSearch() {
+		
+		toyList.getItems().clear();
+		if (searchBySerialNumber.isSelected()) {
+			
+				String serial = searchFieldSerialNumber.getText();
+					
+				Toy result = controller.searchBySerialNumber(serial);
+					
+				if (result != null) {
+						toyList.getItems().add(result);
+					}
+				else if(!controller.isValidSerialNumber(serial)) {
+					System.out.println("Invalid serial Number");
+				}
+				
+				
+			
+		}
+			
+		else if(searchByName.isSelected()) {
+			
+			String name = searchFieldName.getText().trim();
+			
+			if (!name.isEmpty()) {
+				toyList.getItems().addAll(controller.searchByName(name));
+			}
+		
+			
+			
+		}
+		else if(searchByType.isSelected()) {
+			int index = combobox.getSelectionModel().getSelectedIndex();
+			if(index != -1) {
+				int type = index + 1;
+				
+				toyList.getItems().addAll(controller.searchByType(type));
+				
+			}
+		}
+	}
+	
+	public void handleBuy() {
+		
+		Toy selectedToy = toyList.getSelectionModel().getSelectedItem();
+		boolean purchased = controller.purchaseToy(selectedToy);
+		if(selectedToy == null) {
+			return;
+		}
+		
+		if (purchased) {
+			toyList.refresh();
+			
+			controller.saveInventory();
+		}
+		else {
+			
+			//Still need to find a way to display this message to user using popups or alerts 
+			System.out.println("Out of Stock");
+		}
+		
+		
 	}
 
 }
