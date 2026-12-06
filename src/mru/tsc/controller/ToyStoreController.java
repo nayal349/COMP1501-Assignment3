@@ -9,6 +9,9 @@ import java.util.Scanner;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
 
 /**
  * Manages the inventory for the Toy Store Company.
@@ -129,6 +132,12 @@ public class ToyStoreController {
                     System.out.println("Invalid Serial Number");
                 }
             }
+
+            logAction(
+                    "Inventory loaded. Total toys: "
+                    + toys.size());
+
+
 
         } catch (FileNotFoundException e) {
             System.out.println(e.getMessage());
@@ -330,15 +339,24 @@ public class ToyStoreController {
      * @param toy the toy being purchased
      * @return true if the purchase was successful
      */
-    public boolean purchaseToy(Toy toy) {
+   public boolean purchaseToy(Toy toy) {
 
-        if (toy.getAvailableCount() > 0) {
-            toy.setAvailableCount(toy.getAvailableCount() - 1);
-            return true;
-        }
+    if (toy.getAvailableCount() > 0) {
 
-        return false;
+        toy.setAvailableCount(
+                toy.getAvailableCount() - 1);
+
+        logAction(
+                "Toy purchased: "
+                + toy.getSerialNumber()
+                + " - "
+                + toy.getName());
+
+        return true;
     }
+
+    return false;
+}
 
     /**
      * Adds a new toy to the inventory.
@@ -347,6 +365,11 @@ public class ToyStoreController {
      */
     public void addToy(Toy toy) {
         toys.add(toy);
+         logAction(
+            "Toy added: "
+            + toy.getSerialNumber()
+            + " - "
+            + toy.getName());
     }
 
     
@@ -359,9 +382,21 @@ public class ToyStoreController {
      * @param toy the toy to remove
      * @return true if the toy was removed
      */
-    public boolean removeToy(Toy toy) {
-        return toys.remove(toy);
+  public boolean removeToy(Toy toy) {
+
+    boolean removed = toys.remove(toy);
+
+    if (removed) {
+
+        logAction(
+                "Toy removed: "
+                + toy.getSerialNumber()
+                + " - "
+                + toy.getName());
     }
+
+    return removed;
+}
 
     
     
@@ -476,6 +511,10 @@ public class ToyStoreController {
 
             System.out.println("\nInventory saved successfully.");
 
+            logAction(
+        "Inventory saved. Total toys: "
+        + toys.size());
+
         } catch (FileNotFoundException e) {
             System.out.println("Unable to save inventory.");
         }
@@ -493,4 +532,26 @@ public class ToyStoreController {
     public ArrayList<Toy> getToys() {
         return toys;
     }
+    /**
+ * Writes an application activity message to the log file.
+ *
+ * @param message the activity to record
+ */
+private void logAction(String message) {
+
+    try (FileWriter writer =
+            new FileWriter("res/toystore.log", true)) {
+
+        writer.write(
+                LocalDateTime.now()
+                + " - "
+                + message
+                + System.lineSeparator());
+
+    } catch (IOException e) {
+
+        System.out.println(
+                "Unable to write to log file.");
+    }
+}
 }
