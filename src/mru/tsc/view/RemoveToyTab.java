@@ -147,65 +147,82 @@ public class RemoveToyTab {
      * to validate, search, remove, and save the toy inventory.
      */
     @FXML
-    private void handleRemove() {
+private void handleRemove() {
 
-        // Get the serial number entered by the user.
+    // Check whether the user selected a toy from the ListView.
+    Toy toy = toyList.getSelectionModel().getSelectedItem();
+
+    // If no toy was selected, try using the entered serial number.
+    if (toy == null) {
+
         String serialNumber = serialField.getText().trim();
 
-        // Check whether the user entered a serial number.
+        // Check whether a serial number was entered.
         if (serialNumber.isEmpty()) {
-            showAlert(Alert.AlertType.WARNING,
-                    "Missing Serial Number",
-                    "Please enter a serial number.");
+
+            showAlert(
+                    Alert.AlertType.WARNING,
+                    "No Toy Selected",
+                    "Please select a toy from the list or enter a serial number.");
+
             return;
         }
 
-        // Reuse the existing Assignment 2 validation method.
+        // Validate the entered serial number.
         if (!controller.isValidSerialNumber(serialNumber)) {
-            showAlert(Alert.AlertType.WARNING,
+
+            showAlert(
+                    Alert.AlertType.WARNING,
                     "Invalid Serial Number",
                     "The serial number must contain exactly 10 digits.");
+
             return;
         }
 
-        // Search for the toy using its serial number.
-        Toy toy = controller.searchBySerialNumber(serialNumber);
+        // Search for the toy using the entered serial number.
+        toy = controller.searchBySerialNumber(serialNumber);
 
         // Display a message if the toy does not exist.
         if (toy == null) {
-            showAlert(Alert.AlertType.INFORMATION,
+
+            showAlert(
+                    Alert.AlertType.INFORMATION,
                     "Toy Not Found",
                     "No toy was found with that serial number.");
+
             return;
         }
-
-        // Reuse the existing Assignment 2 method to remove the toy.
-        boolean removed = controller.removeToy(toy);
-
-        if (removed) {
-
-            // Save the updated inventory to the existing inventory file.
-            controller.saveInventory();
-
-            // Refresh the ListView so the removed toy disappears.
-            toyList.getItems().setAll(controller.getToys());
-
-            // Clear the serial number input field.
-            serialField.clear();
-
-            // Inform the user that the removal was successful.
-            showAlert(Alert.AlertType.INFORMATION,
-                    "Removal Successful",
-                    "The toy was successfully removed.");
-
-        } else {
-
-            // Display an error if the toy could not be removed.
-            showAlert(Alert.AlertType.ERROR,
-                    "Removal Failed",
-                    "The toy could not be removed.");
-        }
     }
+
+    // Remove the selected or searched toy.
+    boolean removed = controller.removeToy(toy);
+
+    if (removed) {
+
+        // Save the updated inventory.
+        controller.saveInventory();
+
+        // Refresh the ListView.
+        toyList.getItems().setAll(
+                controller.getToys());
+
+        // Clear the serial number field.
+        serialField.clear();
+
+        // Inform the user.
+        showAlert(
+                Alert.AlertType.INFORMATION,
+                "Removal Successful",
+                "The toy was successfully removed.");
+
+    } else {
+
+        showAlert(
+                Alert.AlertType.ERROR,
+                "Removal Failed",
+                "The toy could not be removed.");
+    }
+}
 
     
     
