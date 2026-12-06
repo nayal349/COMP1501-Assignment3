@@ -241,37 +241,78 @@ public class HomeTab {
 		}
 			
 		else if(searchByName.isSelected()) {
-			
-			String name = searchFieldName.getText().trim();
-			
-			if (!name.isEmpty()) {
-				toyList.getItems().addAll(controller.searchByName(name));
-			}
-			else {
-			    Alert alertEmptyName = new Alert(AlertType.WARNING);
-			    alertEmptyName.setContentText("Please enter a toy name.");
-			    alertEmptyName.showAndWait();
-			}
+	
+	String name = searchFieldName.getText().trim();
+	
+	if (!name.isEmpty()) {
+
+		toyList.getItems().addAll(
+				controller.searchByName(name));
+
+		if (toyList.getItems().isEmpty()) {
+
+			Alert alertNoResults =
+					new Alert(AlertType.INFORMATION);
+
+			alertNoResults.setTitle("No Results");
+
+			alertNoResults.setContentText(
+					"No toys were found with that name.");
+
+			alertNoResults.showAndWait();
+		}
+	}
+	else {
+
+		Alert alertEmptyName =
+				new Alert(AlertType.WARNING);
+
+		alertEmptyName.setContentText(
+				"Please enter a toy name.");
+
+		alertEmptyName.showAndWait();
+	}
+}
 			
 		
 			
 			
 		}
 		else if(searchByType.isSelected()) {
-			int index = combobox.getSelectionModel().getSelectedIndex();
-			if(index != -1) {
-				int type = index + 1;
-				
-				toyList.getItems().addAll(controller.searchByType(type));
-				
-			}
-			else {
-			    Alert alertNoTypeSelected = new Alert(AlertType.WARNING);
-			    alertNoTypeSelected.setContentText("Please select a toy type.");
-			    alertNoTypeSelected.showAndWait();
-			}
+
+	int index = combobox.getSelectionModel().getSelectedIndex();
+
+	if(index != -1) {
+
+		int type = index + 1;
+
+		toyList.getItems().addAll(
+				controller.searchByType(type));
+
+		if (toyList.getItems().isEmpty()) {
+
+			Alert alertNoResults =
+					new Alert(AlertType.INFORMATION);
+
+			alertNoResults.setTitle("No Results");
+
+			alertNoResults.setContentText(
+					"No toys were found with that type.");
+
+			alertNoResults.showAndWait();
 		}
 	}
+	else {
+
+		Alert alertNoTypeSelected =
+				new Alert(AlertType.WARNING);
+
+		alertNoTypeSelected.setContentText(
+				"Please select a toy type.");
+
+		alertNoTypeSelected.showAndWait();
+	}
+}
 	
 	
 	/**
