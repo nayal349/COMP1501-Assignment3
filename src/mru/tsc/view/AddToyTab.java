@@ -1,18 +1,16 @@
 package mru.tsc.view;
 
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+import java.io.IOException;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Tab;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TitledPane;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.Tab;
 
 import mru.tsc.controller.ToyStoreController;
 import mru.tsc.exceptions.InvalidPlayersException;
@@ -33,30 +31,65 @@ public class AddToyTab {
 
     private ToyStoreController controller;
 
+    @FXML
     private ComboBox<String> categoryBox;
 
+    @FXML
     private TextField serialField;
+
+    @FXML
     private TextField nameField;
+
+    @FXML
     private TextField brandField;
+
+    @FXML
     private TextField priceField;
+
+    @FXML
     private TextField countField;
+
+    @FXML
     private TextField ageField;
 
+    @FXML
     private ComboBox<String> classificationBox;
 
+    @FXML
     private TextField materialField;
+
+    @FXML
     private ComboBox<String> sizeBox;
 
+    @FXML
     private ComboBox<String> puzzleTypeBox;
 
+    @FXML
     private TextField minPlayersField;
+
+    @FXML
     private TextField maxPlayersField;
+
+    @FXML
     private TextField designersField;
 
+    @FXML
     private TitledPane figurePane;
+
+    @FXML
     private TitledPane animalPane;
+
+    @FXML
     private TitledPane puzzlePane;
+
+    @FXML
     private TitledPane boardGamePane;
+
+    @FXML
+    private Button saveButton;
+
+    @FXML
+    private Button clearButton;
 
     /**
      * Creates the tab using the existing inventory controller.
@@ -68,34 +101,41 @@ public class AddToyTab {
     }
 
     /**
-     * Creates the Add Toy tab.
+     * Creates the Add Toy tab by loading the FXML layout.
      *
      * @return completed Add Toy tab
      */
     public Tab createdTab() {
 
         Tab tab = new Tab("Add Toy");
+
+        try {
+            FXMLLoader loader =
+                    new FXMLLoader(getClass().getResource("AddToyTab.fxml"));
+
+            // Connect this class to the FXML file.
+            loader.setController(this);
+
+            Parent root = loader.load();
+
+            tab.setContent(root);
+
+        } catch (IOException e) {
+            throw new IllegalStateException(
+                    "Could not load AddToyTab.fxml", e);
+        }
+
         tab.setClosable(false);
 
-        BorderPane root = new BorderPane();
-        root.setPadding(new Insets(18));
+        return tab;
+    }
 
-        Label header = new Label("Add New Toy");
-        header.setStyle(
-                "-fx-font-size: 20px; -fx-font-weight: bold;");
-
-        HBox headerBox = new HBox(header);
-        headerBox.setAlignment(Pos.CENTER);
-        headerBox.setPadding(
-                new Insets(0, 0, 15, 0));
-
-        root.setTop(headerBox);
-
-        /*
-         * Common toy information.
-         */
-
-        categoryBox = new ComboBox<String>();
+    /**
+     * Initializes the controls after the FXML file is loaded.
+     * Sets up the ComboBoxes and button actions.
+     */
+    @FXML
+    private void initialize() {
 
         categoryBox.getItems().addAll(
                 "Figure",
@@ -103,224 +143,15 @@ public class AddToyTab {
                 "Puzzle",
                 "Board Game");
 
-        categoryBox.setPromptText(
-                "Select Category");
-
-        categoryBox.setOnAction(
-                e -> updateCategorySections());
-
-        serialField = new TextField();
-
-        serialField.setPromptText(
-                "10-digit serial number");
-
-        nameField = new TextField();
-
-        nameField.setPromptText(
-                "Toy name");
-
-        brandField = new TextField();
-
-        brandField.setPromptText(
-                "Brand");
-
-        priceField = new TextField();
-
-        priceField.setPromptText(
-                "Price");
-
-        countField = new TextField();
-
-        countField.setPromptText(
-                "Available count");
-
-        ageField = new TextField();
-
-        ageField.setPromptText(
-                "Appropriate age");
-
-        GridPane commonGrid =
-                new GridPane();
-
-        commonGrid.setHgap(8);
-        commonGrid.setVgap(10);
-
-        commonGrid.add(
-                new Label("Category:"),
-                0, 0);
-
-        commonGrid.add(
-                categoryBox,
-                1, 0);
-
-        commonGrid.add(
-                new Label("Serial Number:"),
-                0, 1);
-
-        commonGrid.add(
-                serialField,
-                1, 1);
-
-        commonGrid.add(
-                new Label("Name:"),
-                0, 2);
-
-        commonGrid.add(
-                nameField,
-                1, 2);
-
-        commonGrid.add(
-                new Label("Brand:"),
-                0, 3);
-
-        commonGrid.add(
-                brandField,
-                1, 3);
-
-        commonGrid.add(
-                new Label("Price:"),
-                0, 4);
-
-        commonGrid.add(
-                priceField,
-                1, 4);
-
-        commonGrid.add(
-                new Label("Available Count:"),
-                0, 5);
-
-        commonGrid.add(
-                countField,
-                1, 5);
-
-        commonGrid.add(
-                new Label("Appropriate Age:"),
-                0, 6);
-
-        commonGrid.add(
-                ageField,
-                1, 6);
-
-        Label commonTitle =
-                new Label(
-                        "Enter New Toy Information");
-
-        commonTitle.setStyle(
-                "-fx-font-weight: bold;");
-
-        VBox commonBox =
-                new VBox(
-                        15,
-                        commonTitle,
-                        commonGrid);
-
-        commonBox.setPrefWidth(275);
-
-        commonBox.setPadding(
-                new Insets(
-                        10, 15, 10, 0));
-
-        root.setLeft(commonBox);
-
-        /*
-         * Figure section.
-         */
-
-        classificationBox =
-                new ComboBox<String>();
-
         classificationBox.getItems().addAll(
                 "A",
                 "D",
                 "H");
 
-        classificationBox.setPromptText(
-                "A / D / H");
-
-        GridPane figureGrid =
-                new GridPane();
-
-        figureGrid.setHgap(8);
-
-        figureGrid.setPadding(
-                new Insets(12));
-
-        figureGrid.add(
-                new Label("Classification:"),
-                0, 0);
-
-        figureGrid.add(
-                classificationBox,
-                1, 0);
-
-        figurePane =
-                new TitledPane(
-                        "Figure",
-                        figureGrid);
-
-        figurePane.setCollapsible(false);
-        figurePane.setPrefWidth(235);
-
-        /*
-         * Animal section.
-         */
-
-        materialField =
-                new TextField();
-
-        materialField.setPromptText(
-                "Material");
-
-        sizeBox =
-                new ComboBox<String>();
-
         sizeBox.getItems().addAll(
                 "S",
                 "M",
                 "L");
-
-        sizeBox.setPromptText(
-                "S / M / L");
-
-        GridPane animalGrid =
-                new GridPane();
-
-        animalGrid.setHgap(8);
-        animalGrid.setVgap(8);
-
-        animalGrid.setPadding(
-                new Insets(12));
-
-        animalGrid.add(
-                new Label("Material:"),
-                0, 0);
-
-        animalGrid.add(
-                materialField,
-                1, 0);
-
-        animalGrid.add(
-                new Label("Size:"),
-                0, 1);
-
-        animalGrid.add(
-                sizeBox,
-                1, 1);
-
-        animalPane =
-                new TitledPane(
-                        "Animal",
-                        animalGrid);
-
-        animalPane.setCollapsible(false);
-        animalPane.setPrefWidth(235);
-
-        /*
-         * Puzzle section.
-         */
-
-        puzzleTypeBox =
-                new ComboBox<String>();
 
         puzzleTypeBox.getItems().addAll(
                 "M",
@@ -329,169 +160,16 @@ public class AddToyTab {
                 "T",
                 "R");
 
-        puzzleTypeBox.setPromptText(
-                "M / C / L / T / R");
-
-        GridPane puzzleGrid =
-                new GridPane();
-
-        puzzleGrid.setHgap(8);
-
-        puzzleGrid.setPadding(
-                new Insets(12));
-
-        puzzleGrid.add(
-                new Label("Type:"),
-                0, 0);
-
-        puzzleGrid.add(
-                puzzleTypeBox,
-                1, 0);
-
-        puzzlePane =
-                new TitledPane(
-                        "Puzzle",
-                        puzzleGrid);
-
-        puzzlePane.setCollapsible(false);
-        puzzlePane.setPrefWidth(235);
-
-        /*
-         * Board Game section.
-         */
-
-        minPlayersField =
-                new TextField();
-
-        minPlayersField.setPromptText(
-                "Minimum");
-
-        maxPlayersField =
-                new TextField();
-
-        maxPlayersField.setPromptText(
-                "Maximum");
-
-        designersField =
-                new TextField();
-
-        designersField.setPromptText(
-                "Designer names");
-
-        GridPane boardGrid =
-                new GridPane();
-
-        boardGrid.setHgap(8);
-        boardGrid.setVgap(8);
-
-        boardGrid.setPadding(
-                new Insets(12));
-
-        boardGrid.add(
-                new Label(
-                        "Minimum Players:"),
-                0, 0);
-
-        boardGrid.add(
-                minPlayersField,
-                1, 0);
-
-        boardGrid.add(
-                new Label(
-                        "Maximum Players:"),
-                0, 1);
-
-        boardGrid.add(
-                maxPlayersField,
-                1, 1);
-
-        boardGrid.add(
-                new Label("Designers:"),
-                0, 2);
-
-        boardGrid.add(
-                designersField,
-                1, 2);
-
-        boardGamePane =
-                new TitledPane(
-                        "Board Game",
-                        boardGrid);
-
-        boardGamePane.setCollapsible(false);
-        boardGamePane.setPrefWidth(255);
-
-        /*
-         * Put all four category sections
-         * on the right side of the tab.
-         */
-
-        GridPane categoryGrid =
-                new GridPane();
-
-        categoryGrid.setHgap(12);
-        categoryGrid.setVgap(12);
-
-        categoryGrid.setPadding(
-                new Insets(10));
-
-        categoryGrid.add(
-                figurePane,
-                0, 0);
-
-        categoryGrid.add(
-                animalPane,
-                1, 0);
-
-        categoryGrid.add(
-                puzzlePane,
-                0, 1);
-
-        categoryGrid.add(
-                boardGamePane,
-                1, 1);
-
-        root.setCenter(categoryGrid);
-
-        /*
-         * Save and Clear buttons.
-         */
-
-        Button saveButton =
-                new Button("Save Toy");
-
-        saveButton.setPrefWidth(140);
+        categoryBox.setOnAction(
+                e -> updateCategorySections());
 
         saveButton.setOnAction(
                 e -> handleSave());
 
-        Button clearButton =
-                new Button("Clear");
-
-        clearButton.setPrefWidth(100);
-
         clearButton.setOnAction(
                 e -> clearForm());
 
-        HBox buttons =
-                new HBox(
-                        15,
-                        saveButton,
-                        clearButton);
-
-        buttons.setAlignment(Pos.CENTER);
-
-        buttons.setPadding(
-                new Insets(
-                        15, 0, 0, 0));
-
-        root.setBottom(buttons);
-
         updateCategorySections();
-
-        tab.setContent(root);
-
-        return tab;
     }
 
     /**
@@ -500,8 +178,7 @@ public class AddToyTab {
      */
     private void updateCategorySections() {
 
-        String category =
-                categoryBox.getValue();
+        String category = categoryBox.getValue();
 
         figurePane.setDisable(
                 !"Figure".equals(category));
@@ -521,38 +198,19 @@ public class AddToyTab {
      */
     private void handleSave() {
 
-        String category =
-                categoryBox.getValue();
+        String category = categoryBox.getValue();
 
-        String serial =
-                serialField
-                .getText()
-                .trim();
+        String serial = serialField.getText().trim();
 
-        String name =
-                nameField
-                .getText()
-                .trim();
+        String name = nameField.getText().trim();
 
-        String brand =
-                brandField
-                .getText()
-                .trim();
+        String brand = brandField.getText().trim();
 
-        String priceText =
-                priceField
-                .getText()
-                .trim();
+        String priceText = priceField.getText().trim();
 
-        String countText =
-                countField
-                .getText()
-                .trim();
+        String countText = countField.getText().trim();
 
-        String ageText =
-                ageField
-                .getText()
-                .trim();
+        String ageText = ageField.getText().trim();
 
         /*
          * Validate category.
@@ -591,9 +249,7 @@ public class AddToyTab {
          * Validate serial number.
          */
 
-        if (!controller
-                .isValidSerialNumber(
-                        serial)) {
+        if (!controller.isValidSerialNumber(serial)) {
 
             showAlert(
                     Alert.AlertType.WARNING,
@@ -607,9 +263,7 @@ public class AddToyTab {
          * Prevent duplicate serial numbers.
          */
 
-        if (controller
-                .serialNumberExists(
-                        serial)) {
+        if (controller.serialNumberExists(serial)) {
 
             showAlert(
                     Alert.AlertType.WARNING,
@@ -624,9 +278,7 @@ public class AddToyTab {
          * belongs to the selected category.
          */
 
-        if (!categoryMatchesSerial(
-                category,
-                serial)) {
+        if (!categoryMatchesSerial(category, serial)) {
 
             showAlert(
                     Alert.AlertType.WARNING,
@@ -645,12 +297,9 @@ public class AddToyTab {
 
         try {
 
-            price =
-                    Double.parseDouble(
-                            priceText);
+            price = Double.parseDouble(priceText);
 
-            controller.validatePrice(
-                    price);
+            controller.validatePrice(price);
 
         } catch (NumberFormatException e) {
 
@@ -679,9 +328,7 @@ public class AddToyTab {
 
         try {
 
-            count =
-                    Integer.parseInt(
-                            countText);
+            count = Integer.parseInt(countText);
 
             if (count < 0) {
 
@@ -709,9 +356,7 @@ public class AddToyTab {
 
         try {
 
-            int age =
-                    Integer.parseInt(
-                            ageText);
+            int age = Integer.parseInt(ageText);
 
             if (age < 0) {
 
@@ -739,12 +384,9 @@ public class AddToyTab {
          * Create Figure.
          */
 
-        if (category.equals(
-                "Figure")) {
+        if (category.equals("Figure")) {
 
-            String classification =
-                    classificationBox
-                    .getValue();
+            String classification = classificationBox.getValue();
 
             if (classification == null) {
 
@@ -756,34 +398,26 @@ public class AddToyTab {
                 return;
             }
 
-            newToy =
-                    new Figure(
-                            serial,
-                            name,
-                            brand,
-                            price,
-                            count,
-                            ageText,
-                            classification);
+            newToy = new Figure(
+                    serial,
+                    name,
+                    brand,
+                    price,
+                    count,
+                    ageText,
+                    classification);
 
         /*
          * Create Animal.
          */
 
-        } else if (category.equals(
-                "Animal")) {
+        } else if (category.equals("Animal")) {
 
-            String material =
-                    materialField
-                    .getText()
-                    .trim();
+            String material = materialField.getText().trim();
 
-            String size =
-                    sizeBox
-                    .getValue();
+            String size = sizeBox.getValue();
 
-            if (material.isEmpty()
-                    || size == null) {
+            if (material.isEmpty() || size == null) {
 
                 showAlert(
                         Alert.AlertType.WARNING,
@@ -793,27 +427,23 @@ public class AddToyTab {
                 return;
             }
 
-            newToy =
-                    new Animal(
-                            serial,
-                            name,
-                            brand,
-                            price,
-                            count,
-                            ageText,
-                            material,
-                            size);
+            newToy = new Animal(
+                    serial,
+                    name,
+                    brand,
+                    price,
+                    count,
+                    ageText,
+                    material,
+                    size);
 
         /*
          * Create Puzzle.
          */
 
-        } else if (category.equals(
-                "Puzzle")) {
+        } else if (category.equals("Puzzle")) {
 
-            String puzzleType =
-                    puzzleTypeBox
-                    .getValue();
+            String puzzleType = puzzleTypeBox.getValue();
 
             if (puzzleType == null) {
 
@@ -825,15 +455,14 @@ public class AddToyTab {
                 return;
             }
 
-            newToy =
-                    new Puzzle(
-                            serial,
-                            name,
-                            brand,
-                            price,
-                            count,
-                            ageText,
-                            puzzleType);
+            newToy = new Puzzle(
+                    serial,
+                    name,
+                    brand,
+                    price,
+                    count,
+                    ageText,
+                    puzzleType);
 
         /*
          * Create Board Game.
@@ -841,20 +470,11 @@ public class AddToyTab {
 
         } else {
 
-            String minText =
-                    minPlayersField
-                    .getText()
-                    .trim();
+            String minText = minPlayersField.getText().trim();
 
-            String maxText =
-                    maxPlayersField
-                    .getText()
-                    .trim();
+            String maxText = maxPlayersField.getText().trim();
 
-            String designers =
-                    designersField
-                    .getText()
-                    .trim();
+            String designers = designersField.getText().trim();
 
             if (minText.isEmpty()
                     || maxText.isEmpty()
@@ -873,16 +493,11 @@ public class AddToyTab {
 
             try {
 
-                minPlayers =
-                        Integer.parseInt(
-                                minText);
+                minPlayers = Integer.parseInt(minText);
 
-                maxPlayers =
-                        Integer.parseInt(
-                                maxText);
+                maxPlayers = Integer.parseInt(maxText);
 
-                if (minPlayers <= 0
-                        || maxPlayers <= 0) {
+                if (minPlayers <= 0 || maxPlayers <= 0) {
 
                     showAlert(
                             Alert.AlertType.WARNING,
@@ -915,25 +530,23 @@ public class AddToyTab {
                 return;
             }
 
-            newToy =
-                    new BoardGame(
-                            serial,
-                            name,
-                            brand,
-                            price,
-                            count,
-                            ageText,
-                            minPlayers,
-                            maxPlayers,
-                            designers);
+            newToy = new BoardGame(
+                    serial,
+                    name,
+                    brand,
+                    price,
+                    count,
+                    ageText,
+                    minPlayers,
+                    maxPlayers,
+                    designers);
         }
 
         /*
          * Add the new toy to the inventory.
          */
 
-        controller.addToy(
-                newToy);
+        controller.addToy(newToy);
 
         /*
          * Save the updated inventory.
@@ -944,9 +557,7 @@ public class AddToyTab {
         showAlert(
                 Alert.AlertType.INFORMATION,
                 "Toy Added",
-                "The new "
-                + category
-                + " was added successfully.");
+                "The new " + category + " was added successfully.");
 
         clearForm();
     }
@@ -963,30 +574,23 @@ public class AddToyTab {
             String category,
             String serial) {
 
-        char first =
-                serial.charAt(0);
+        char first = serial.charAt(0);
 
-        if (category.equals(
-                "Figure")) {
+        if (category.equals("Figure")) {
 
-            return first == '0'
-                    || first == '1';
+            return first == '0' || first == '1';
 
-        } else if (category.equals(
-                "Animal")) {
+        } else if (category.equals("Animal")) {
 
-            return first == '2'
-                    || first == '3';
+            return first == '2' || first == '3';
 
-        } else if (category.equals(
-                "Puzzle")) {
+        } else if (category.equals("Puzzle")) {
 
             return first == '4'
                     || first == '5'
                     || first == '6';
 
-        } else if (category.equals(
-                "Board Game")) {
+        } else if (category.equals("Board Game")) {
 
             return first == '7'
                     || first == '8'
@@ -1001,9 +605,7 @@ public class AddToyTab {
      */
     private void clearForm() {
 
-        categoryBox
-                .getSelectionModel()
-                .clearSelection();
+        categoryBox.getSelectionModel().clearSelection();
 
         serialField.clear();
         nameField.clear();
@@ -1012,19 +614,13 @@ public class AddToyTab {
         countField.clear();
         ageField.clear();
 
-        classificationBox
-                .getSelectionModel()
-                .clearSelection();
+        classificationBox.getSelectionModel().clearSelection();
 
         materialField.clear();
 
-        sizeBox
-                .getSelectionModel()
-                .clearSelection();
+        sizeBox.getSelectionModel().clearSelection();
 
-        puzzleTypeBox
-                .getSelectionModel()
-                .clearSelection();
+        puzzleTypeBox.getSelectionModel().clearSelection();
 
         minPlayersField.clear();
         maxPlayersField.clear();
@@ -1045,8 +641,7 @@ public class AddToyTab {
             String title,
             String message) {
 
-        Alert alert =
-                new Alert(type);
+        Alert alert = new Alert(type);
 
         alert.setTitle(title);
         alert.setHeaderText(null);

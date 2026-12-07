@@ -1,0 +1,144 @@
+/*
+ * @author Nathan Ayalew, Mohammed El Hassen Taleb Navae, Pushkar Kwatra
+ * @version 3
+ * CSS Idea Based on COMP 2511 Web development Course.
+ * This stylesheet controls the overall appearance of the Toy Store Company
+ * application that we created. It keeps the design simple and consistent across all tabs.
+ 
+ * Design Inspiration:
+ * Oracle. (n.d.). Fancy Forms with JavaFX CSS.
+ * https://docs.oracle.com/javafx/2/get_started/css.htm
+ *
+ * The styling ideas were inspired by this tutorial, particularly
+ * its use of colours, button styling, and hover effects.
+ * The final design and colour choices were adapted for our
+ * Toy Store Company application.
+ 
+ 
+ 
+ 
+ * AI Design Inspiration:
+ *
+ * Google. (2026). Gemini [Artificial intelligence tool].
+ * https://gemini.google.com/
+ *
+ * Gemini AI was used to explore design ideas and suggestions
+ * for the application's colours, layout, and overall appearance.
+ */
+ 
+
+/* General application styling: Sets the main font, text size, and background colour. */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: #F5F8FC;
+}
+
+
+
+
+/* Main headings and labels: Uses a dark blue colour to keep the text easy to read. */
+.label {
+    -fx-text-fill: #102B4C;
+}
+
+
+
+
+
+
+/* Tab navigation: Styles the tab area and gives the tabs a consistent appearance. */
+.tab-pane .tab-header-area {
+    -fx-background-color: #102B4C;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #EAF3FF;
+    -fx-background-radius: 5 5 0 0;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: white;
+}
+
+.tab-pane .tab-label {
+    -fx-text-fill: #102B4C;
+    -fx-font-weight: bold;
+}
+
+
+
+
+/* Text fields and ComboBoxes: Adds a white background, soft borders, and rounded corners. */
+.text-field,
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #C8D6E5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 7;
+}
+
+
+
+
+
+
+/* Focused input fields: Changes the border colour when the user selects a field. */
+.text-field:focused,
+.combo-box:focused {
+    -fx-border-color: #28588A;
+}
+
+
+
+
+/* Buttons: Uses a blue background, white text, and rounded corners for a consistent look. */
+.button {
+    -fx-background-color: #28588A;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+
+
+
+/* Button hover effect: Darkens the button when the user moves the mouse over it. */
+.button:hover {
+    -fx-background-color: #102B4C;
+}
+
+
+
+
+
+/* List views: Gives the inventory list a clean white background and a light border. */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #C8D6E5;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+
+
+
+
+/* Category sections: Styles the titles and content areas of the different toy categories. */
+.titled-pane > .title {
+    -fx-background-color: #EAF3FF;
+    -fx-text-fill: #102B4C;
+    -fx-font-weight: bold;
+}
+
+
+
+
+
+.titled-pane > .content {
+    -fx-background-color: white;
+    -fx-border-color: #D5E0EC;
+}

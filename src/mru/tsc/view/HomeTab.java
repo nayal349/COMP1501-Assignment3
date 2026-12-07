@@ -1,382 +1,300 @@
 package mru.tsc.view;
-import mru.tsc.controller.ToyStoreController;
+
+import java.io.IOException;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+
+
+
+
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ListView;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TextField;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Button;
-import mru.tsc.model.Toy;
-
-import javafx.scene.control.RadioButton;
-import javafx.geometry.Pos;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-import javafx.scene.layout.HBox;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.control.ListView;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
-
-
-/*
- *@author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
- *@version 1
-
- */
-
-
+import mru.tsc.controller.ToyStoreController;
+import mru.tsc.model.Toy;
 
 /**
  * Represents the Home tab of the Toy Store Company application.
  * Allows users to search inventory and purchase toys.
+ *
+ * @author Mohammed El Hassen Taleb Navae, Nathan Ayalew, Pushkar Kwatra
+ * @version 2
  */
 public class HomeTab {
-	
-	/** Controller used to manage the toy inventory. */
-	private  ToyStoreController controller;
-	
-	
-	/** ListView used to display search results. */
-	private ListView <Toy> toyList;
 
-	/** Input field for searching by serial number. */
-	private TextField searchFieldSerialNumber;
-	
-	/** Input field for searching by toy name. */
-	private TextField searchFieldName;
-	
-	/** ComboBox used to select a toy type. */
-	private ComboBox <String> combobox;
-	
-	
-	/** Radio button for searching by serial number. */
-	private RadioButton searchBySerialNumber;
-	
-	/** Radio button for searching by toy name. */
-	private RadioButton  searchByName;
-	
-	/** Radio button for searching by toy type. */
-	private RadioButton  searchByType;
-	
-	
-	
-	
-	/**
-	 * Constructs the Home tab with the specified controller.
-	 *
-	 * @param controller the controller used to manage toy inventory
-	 */
-	public HomeTab (ToyStoreController controller) {
-		this.controller = controller;
-		
-	}
-	
-	
-	/**
-	 * Creates the Home tab and initializes its GUI components
-	 * and event handlers.
-	 *
-	 * @return the completed Home tab
-	 */
-	public Tab createdTab () {
-		Tab tab = new Tab("Home");
-		
-		Label header = new Label ("welcome to Toy Store Company");
-		Label searchInventory = new Label ("Search Inevntory");
-		BorderPane borderpane = new BorderPane();
-		
-		
-		searchBySerialNumber = new RadioButton("Serial Number");
-		searchByName = new RadioButton("Name");
-		searchByType = new RadioButton("Type");
-		
-		ToggleGroup searchBy  = new ToggleGroup ();
-		
-		searchBySerialNumber.setToggleGroup(searchBy);
-		searchByName.setToggleGroup(searchBy);
-		searchByType.setToggleGroup(searchBy);
-		
-		searchBySerialNumber.setSelected(true);
-		
-		
-		
-		
-		//Input fields 
-		//Search by Serial Number
-		
-		Label serialNumberLabel  = new Label ("Serial Number");
-		
-		searchFieldSerialNumber = new TextField();
-		
-		searchFieldSerialNumber.setPromptText("Enter Serial Number");
-		
-		//search by Name
-		
-		
-		Label nameLabel = new Label ("Name");
-		
-		searchFieldName = new TextField();
-		
-		searchFieldName.setPromptText("Enter Name");
-		
-		// Search by Type
-		
-		Label typeLabel = new Label ("Type");
-		combobox = new ComboBox<>();
-		
-		
-		
-		
-		combobox.getItems().addAll("Figure", "Animal", "Puzzle", "Board Game");
-		combobox.setPromptText("Select Type");
-		
-		
-		
-		GridPane inputGrid = new GridPane();
+    /** Controller used to manage the toy inventory. */
+    private ToyStoreController controller;
 
-		inputGrid.setHgap(10);
-		inputGrid.setVgap(10);
+    /** ListView used to display search results. */
+    @FXML
+    private ListView<Toy> toyList;
 
-		// Row 0
-		inputGrid.add(serialNumberLabel, 0, 0);
-		inputGrid.add(searchFieldSerialNumber, 1, 0);
+    /** Input field for searching by serial number. */
+    @FXML
+    private TextField searchFieldSerialNumber;
 
-		// Row 1
-		inputGrid.add(nameLabel, 0, 1);
-		inputGrid.add(searchFieldName, 1, 1);
+    /** Input field for searching by toy name. */
+    @FXML
+    private TextField searchFieldName;
 
-		// Row 2
-		inputGrid.add(typeLabel, 0, 2);
-		inputGrid.add(combobox, 1, 2);
-		
-		//ListView for the Toys
-		toyList = new ListView<>();
-		toyList.setPrefHeight(400);
-		toyList.setPrefWidth(500);
-		
-		
-		//Clear, search and buy button
-		Button searchButton = new Button("Search");
-		Button clearButton = new Button("Clear");
-		Button buyButton = new Button("Buy");
-		
-		//event handler to setOn when clear is clicked
-		clearButton.setOnAction(e -> handleClear());
-		
-		//event handler to setOn when search is clicked
-		searchButton.setOnAction(e -> handleSearch());
-		
-		//event handler to setOn when buy is clicked
-		buyButton.setOnAction(e -> handleBuy());
-		
-		
-		HBox buttonLayout = new HBox(10, searchButton, clearButton);
-		
-		buttonLayout.setAlignment(Pos.CENTER);
-		
-		VBox resultLayout = new VBox(10,toyList, buyButton);
-		resultLayout.setAlignment(Pos.CENTER);
-		
-		VBox vbox =new VBox (10, searchInventory, searchBySerialNumber, searchByName, searchByType, inputGrid, buttonLayout);
-		borderpane.setTop(header);
-		borderpane.setLeft(vbox);
-		borderpane.setCenter(resultLayout);
-		
-		
-		borderpane.setAlignment(header, Pos.CENTER);
-		tab.setContent(borderpane);
-		
-		
-		tab.setClosable(false);
-		return tab;
-	}
-	
-	
-	/**
-	 * Clears the search fields and search results and resets
-	 * the search option to serial number.
-	 */
-	public void handleClear() {
-		searchFieldSerialNumber.clear();
-		searchFieldName.clear();
-		combobox.getSelectionModel().clearSelection();
-		toyList.getItems().clear();
-		
-		searchBySerialNumber.setSelected(true);
-		
-	}
-	
-	
-	/**
-	 * Validates user input and searches the inventory by
-	 * serial number, name or toy type.
-	 * Displays matching toys in the ListView.
-	 */
-	public void handleSearch() {
+    /** ComboBox used to select a toy type. */
+    @FXML
+    private ComboBox<String> combobox;
 
-	    toyList.getItems().clear();
+    /** Radio button for searching by serial number. */
+    @FXML
+    private RadioButton searchBySerialNumber;
 
-	    if (searchBySerialNumber.isSelected()) {
+    /** Radio button for searching by toy name. */
+    @FXML
+    private RadioButton searchByName;
 
-	        String serial =
-	                searchFieldSerialNumber.getText();
+    /** Radio button for searching by toy type. */
+    @FXML
+    private RadioButton searchByType;
 
-	        if (!controller.isValidSerialNumber(serial)) {
+    /** Search button from the FXML layout. */
+    @FXML
+    private Button searchButton;
 
-	            Alert alertInvalidSerialNumber =
-	                    new Alert(AlertType.WARNING);
+    /** Clear button from the FXML layout. */
+    @FXML
+    private Button clearButton;
 
-	            alertInvalidSerialNumber.setTitle(
-	                    "Invalid Serial Number");
+    /** Buy button from the FXML layout. */
+    @FXML
+    private Button buyButton;
 
-	            alertInvalidSerialNumber.setContentText(
-	                    "The serial number is invalid. Please try again!");
+    /**
+     * Constructs the Home tab with the specified controller.
+     *
+     * @param controller the controller used to manage toy inventory
+     */
+    public HomeTab(ToyStoreController controller) {
+        this.controller = controller;
+    }
 
-	            searchFieldSerialNumber.clear();
+    /**
+     * Creates the Home tab by loading its FXML layout.
+     *
+     * @return the completed Home tab
+     */
+    public Tab createdTab() {
+        Tab tab = new Tab("Home");
 
-	            alertInvalidSerialNumber.showAndWait();
+        try {
+            FXMLLoader loader =
+                    new FXMLLoader(getClass().getResource("HomeTab.fxml"));
 
-	            return;
-	        }
+            // Use this object as the controller for the FXML file.
+            loader.setController(this);
 
-	        Toy result =
-	                controller.searchBySerialNumber(serial);
+            Parent layout = loader.load();
+            tab.setContent(layout);
 
-	        if (result != null) {
+        } catch (IOException e) {
+            throw new IllegalStateException(
+                    "Could not load HomeTab.fxml", e);
+        }
 
-	            toyList.getItems().add(result);
+        tab.setClosable(false);
+        return tab;
+    }
 
-	        } else {
+    /**
+     * Initializes the controls after the FXML file has been loaded.
+     * Sets up the search options, category choices, and button actions.
+     */
+    @FXML
+    private void initialize() {
 
-	            Alert alertNoResults =
-	                    new Alert(AlertType.INFORMATION);
+        // Make the radio buttons work as one group.
+        ToggleGroup searchBy = new ToggleGroup();
 
-	            alertNoResults.setTitle("No Results");
+        searchBySerialNumber.setToggleGroup(searchBy);
+        searchByName.setToggleGroup(searchBy);
+        searchByType.setToggleGroup(searchBy);
 
-	            alertNoResults.setContentText(
-	                    "No toy was found with that serial number.");
+        searchBySerialNumber.setSelected(true);
 
-	            alertNoResults.showAndWait();
-	        }
-	    }
+        // Add the available toy categories to the ComboBox.
+        combobox.getItems().addAll(
+                "Figure", "Animal", "Puzzle", "Board Game");
 
-	    else if (searchByName.isSelected()) {
+        // Connect the buttons to their existing methods.
+        searchButton.setOnAction(e -> handleSearch());
+        clearButton.setOnAction(e -> handleClear());
+        buyButton.setOnAction(e -> handleBuy());
+    }
 
-	        String name =
-	                searchFieldName.getText().trim();
+    /**
+     * Clears the search fields and search results and resets
+     * the search option to serial number.
+     */
+    public void handleClear() {
+        searchFieldSerialNumber.clear();
+        searchFieldName.clear();
+        combobox.getSelectionModel().clearSelection();
+        toyList.getItems().clear();
 
-	        if (!name.isEmpty()) {
+        searchBySerialNumber.setSelected(true);
+    }
 
-	            toyList.getItems().addAll(
-	                    controller.searchByName(name));
+    /**
+     * Validates user input and searches the inventory by
+     * serial number, name or toy type.
+     * Displays matching toys in the ListView.
+     */
+    public void handleSearch() {
 
-	            if (toyList.getItems().isEmpty()) {
+        toyList.getItems().clear();
 
-	                Alert alertNoResults =
-	                        new Alert(AlertType.INFORMATION);
+        if (searchBySerialNumber.isSelected()) {
 
-	                alertNoResults.setTitle("No Results");
+            String serial = searchFieldSerialNumber.getText();
 
-	                alertNoResults.setContentText(
-	                        "No toys were found with that name.");
+            if (!controller.isValidSerialNumber(serial)) {
 
-	                alertNoResults.showAndWait();
-	            }
+                Alert alertInvalidSerialNumber =
+                        new Alert(Alert.AlertType.WARNING);
 
-	        } else {
+                alertInvalidSerialNumber.setTitle("Invalid Serial Number");
+                alertInvalidSerialNumber.setContentText(
+                        "The serial number is invalid. Please try again!");
 
-	            Alert alertEmptyName =
-	                    new Alert(AlertType.WARNING);
+                searchFieldSerialNumber.clear();
+                alertInvalidSerialNumber.showAndWait();
+                return;
+            }
 
-	            alertEmptyName.setContentText(
-	                    "Please enter a toy name.");
+            Toy result = controller.searchBySerialNumber(serial);
 
-	            alertEmptyName.showAndWait();
-	        }
-	    }
+            if (result != null) {
+                toyList.getItems().add(result);
+            } else {
+                Alert alertNoResults =
+                        new Alert(Alert.AlertType.INFORMATION);
 
-	    else if (searchByType.isSelected()) {
+                alertNoResults.setTitle("No Results");
+                alertNoResults.setContentText(
+                        "No toy was found with that serial number.");
 
-	        int index =
-	                combobox.getSelectionModel()
-	                        .getSelectedIndex();
+                alertNoResults.showAndWait();
+            }
 
-	        if (index != -1) {
+        } else if (searchByName.isSelected()) {
 
-	            int type = index + 1;
+            String name = searchFieldName.getText().trim();
 
-	            toyList.getItems().addAll(
-	                    controller.searchByType(type));
+            if (!name.isEmpty()) {
 
-	            if (toyList.getItems().isEmpty()) {
+                toyList.getItems().addAll(controller.searchByName(name));
 
-	                Alert alertNoResults =
-	                        new Alert(AlertType.INFORMATION);
+                if (toyList.getItems().isEmpty()) {
+                    Alert alertNoResults =
+                            new Alert(Alert.AlertType.INFORMATION);
 
-	                alertNoResults.setTitle("No Results");
+                    alertNoResults.setTitle("No Results");
+                    alertNoResults.setContentText(
+                            "No toys were found with that name.");
 
-	                alertNoResults.setContentText(
-	                        "No toys were found with that type.");
+                    alertNoResults.showAndWait();
+                }
 
-	                alertNoResults.showAndWait();
-	            }
+            } else {
+                Alert alertEmptyName =
+                        new Alert(Alert.AlertType.WARNING);
 
-	        } else {
+                alertEmptyName.setContentText("Please enter a toy name.");
+                alertEmptyName.showAndWait();
+            }
 
-	            Alert alertNoTypeSelected =
-	                    new Alert(AlertType.WARNING);
+        } else if (searchByType.isSelected()) {
 
-	            alertNoTypeSelected.setContentText(
-	                    "Please select a toy type.");
+            int index = combobox.getSelectionModel().getSelectedIndex();
 
-	            alertNoTypeSelected.showAndWait();
-	        }
-	    }
-	}
-	
-	
-	/**
-	 * Purchases the selected toy if it is available.
-	 * Updates the displayed inventory and saves the changes
-	 * after a successful purchase.
-	 */
-	
-	public void handleBuy() {
-		
-		Toy selectedToy = toyList.getSelectionModel().getSelectedItem();
-		if(selectedToy == null) {
-			Alert alertNoToySelected = new Alert(AlertType.WARNING);
-			alertNoToySelected.setTitle("No Toy Selected");
-			alertNoToySelected.setContentText("Please select a toy first.");
-			alertNoToySelected.showAndWait();
-	        return;
-			
-			
-		}
-		 if (selectedToy.getAvailableCount() <= 0) {
-		        Alert alertOfStock = new Alert(AlertType.WARNING);
-		        alertOfStock.setTitle("Out of Stock");
-		        alertOfStock.setContentText("This item is out of stock!");
-		        alertOfStock.showAndWait();
-		        return;
-		    }
-		
-		boolean purchased = controller.purchaseToy(selectedToy);
-		
-		
-		
-		 if (purchased) {
-		        toyList.refresh();
-		        controller.saveInventory();
+            if (index != -1) {
 
-		        Alert alertPurchasedSuccessfully = new Alert(AlertType.INFORMATION);
-		        alertPurchasedSuccessfully.setTitle("Purchase Successful");
-		        alertPurchasedSuccessfully.setContentText("Toy purchased successfully!");
-		        alertPurchasedSuccessfully.showAndWait();
-		    }
-		
-		
-	}
+                int type = index + 1;
 
+                toyList.getItems().addAll(controller.searchByType(type));
+
+                if (toyList.getItems().isEmpty()) {
+                    Alert alertNoResults =
+                            new Alert(Alert.AlertType.INFORMATION);
+
+                    alertNoResults.setTitle("No Results");
+                    alertNoResults.setContentText(
+                            "No toys were found with that type.");
+
+                    alertNoResults.showAndWait();
+                }
+
+            } else {
+                Alert alertNoTypeSelected =
+                        new Alert(Alert.AlertType.WARNING);
+
+                alertNoTypeSelected.setContentText(
+                        "Please select a toy type.");
+
+                alertNoTypeSelected.showAndWait();
+            }
+        }
+    }
+
+    /**
+     * Purchases the selected toy if it is available.
+     * Updates the displayed inventory and saves the changes
+     * after a successful purchase.
+     */
+    public void handleBuy() {
+
+        Toy selectedToy = toyList.getSelectionModel().getSelectedItem();
+
+        if (selectedToy == null) {
+            Alert alertNoToySelected =
+                    new Alert(Alert.AlertType.WARNING);
+
+            alertNoToySelected.setTitle("No Toy Selected");
+            alertNoToySelected.setContentText(
+                    "Please select a toy first.");
+
+            alertNoToySelected.showAndWait();
+            return;
+        }
+
+        if (selectedToy.getAvailableCount() <= 0) {
+            Alert alertOfStock =
+                    new Alert(Alert.AlertType.WARNING);
+
+            alertOfStock.setTitle("Out of Stock");
+            alertOfStock.setContentText("This item is out of stock!");
+
+            alertOfStock.showAndWait();
+            return;
+        }
+
+        boolean purchased = controller.purchaseToy(selectedToy);
+
+        if (purchased) {
+            toyList.refresh();
+            controller.saveInventory();
+
+            Alert alertPurchasedSuccessfully =
+                    new Alert(Alert.AlertType.INFORMATION);
+
+            alertPurchasedSuccessfully.setTitle("Purchase Successful");
+            alertPurchasedSuccessfully.setContentText(
+                    "Toy purchased successfully!");
+
+            alertPurchasedSuccessfully.showAndWait();
+        }
+    }
 }

@@ -83,8 +83,7 @@ public class RemoveToyTab {
         } catch (IOException e) {
 
             // Report an error if the FXML file cannot be loaded.
-            throw new IllegalStateException(
-                    "Could not load RemoveToyTab.fxml", e);
+            throw new IllegalStateException( "Could not load RemoveToyTab.fxml", e);
         }
 
         // Prevent users from closing the tab.

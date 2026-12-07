@@ -46,6 +46,12 @@ public class ToyStoreGUI extends Application{
 		
 		
 		Scene scene = new Scene(tabpane, 900, 600);
+		/*
+		 * loaded custom css,
+		 */
+		scene.getStylesheets().add(
+			    getClass().getResource("toystore.css").toExternalForm() );
+		
 		primaryStage.setScene(scene);
 		primaryStage.show();
 	}
