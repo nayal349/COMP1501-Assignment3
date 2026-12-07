@@ -214,105 +214,126 @@ public class HomeTab {
 	 * Displays matching toys in the ListView.
 	 */
 	public void handleSearch() {
-		
-		toyList.getItems().clear();
-		if (searchBySerialNumber.isSelected()) {
-			
-				String serial = searchFieldSerialNumber.getText();
-					
-				
-				if (!controller.isValidSerialNumber(serial)) {
-				    Alert alertInvalidSerialNumber = new Alert(AlertType.WARNING);
-				    alertInvalidSerialNumber.setTitle("Invalid Serial Number");
-				    alertInvalidSerialNumber.setContentText("The serial number is invalid. Please try again!");
-				    searchFieldSerialNumber.clear();
-				    alertInvalidSerialNumber.showAndWait();
 
-				    return;
-				}
-				Toy result = controller.searchBySerialNumber(serial);
-				
-				if (result != null) {
-						toyList.getItems().add(result);
-					}
-				
-				
-			
-		}
-			
-		else if(searchByName.isSelected()) {
-	
-	String name = searchFieldName.getText().trim();
-	
-	if (!name.isEmpty()) {
+	    toyList.getItems().clear();
 
-		toyList.getItems().addAll(
-				controller.searchByName(name));
+	    if (searchBySerialNumber.isSelected()) {
 
-		if (toyList.getItems().isEmpty()) {
+	        String serial =
+	                searchFieldSerialNumber.getText();
 
-			Alert alertNoResults =
-					new Alert(AlertType.INFORMATION);
+	        if (!controller.isValidSerialNumber(serial)) {
 
-			alertNoResults.setTitle("No Results");
+	            Alert alertInvalidSerialNumber =
+	                    new Alert(AlertType.WARNING);
 
-			alertNoResults.setContentText(
-					"No toys were found with that name.");
+	            alertInvalidSerialNumber.setTitle(
+	                    "Invalid Serial Number");
 
-			alertNoResults.showAndWait();
-		}
+	            alertInvalidSerialNumber.setContentText(
+	                    "The serial number is invalid. Please try again!");
+
+	            searchFieldSerialNumber.clear();
+
+	            alertInvalidSerialNumber.showAndWait();
+
+	            return;
+	        }
+
+	        Toy result =
+	                controller.searchBySerialNumber(serial);
+
+	        if (result != null) {
+
+	            toyList.getItems().add(result);
+
+	        } else {
+
+	            Alert alertNoResults =
+	                    new Alert(AlertType.INFORMATION);
+
+	            alertNoResults.setTitle("No Results");
+
+	            alertNoResults.setContentText(
+	                    "No toy was found with that serial number.");
+
+	            alertNoResults.showAndWait();
+	        }
+	    }
+
+	    else if (searchByName.isSelected()) {
+
+	        String name =
+	                searchFieldName.getText().trim();
+
+	        if (!name.isEmpty()) {
+
+	            toyList.getItems().addAll(
+	                    controller.searchByName(name));
+
+	            if (toyList.getItems().isEmpty()) {
+
+	                Alert alertNoResults =
+	                        new Alert(AlertType.INFORMATION);
+
+	                alertNoResults.setTitle("No Results");
+
+	                alertNoResults.setContentText(
+	                        "No toys were found with that name.");
+
+	                alertNoResults.showAndWait();
+	            }
+
+	        } else {
+
+	            Alert alertEmptyName =
+	                    new Alert(AlertType.WARNING);
+
+	            alertEmptyName.setContentText(
+	                    "Please enter a toy name.");
+
+	            alertEmptyName.showAndWait();
+	        }
+	    }
+
+	    else if (searchByType.isSelected()) {
+
+	        int index =
+	                combobox.getSelectionModel()
+	                        .getSelectedIndex();
+
+	        if (index != -1) {
+
+	            int type = index + 1;
+
+	            toyList.getItems().addAll(
+	                    controller.searchByType(type));
+
+	            if (toyList.getItems().isEmpty()) {
+
+	                Alert alertNoResults =
+	                        new Alert(AlertType.INFORMATION);
+
+	                alertNoResults.setTitle("No Results");
+
+	                alertNoResults.setContentText(
+	                        "No toys were found with that type.");
+
+	                alertNoResults.showAndWait();
+	            }
+
+	        } else {
+
+	            Alert alertNoTypeSelected =
+	                    new Alert(AlertType.WARNING);
+
+	            alertNoTypeSelected.setContentText(
+	                    "Please select a toy type.");
+
+	            alertNoTypeSelected.showAndWait();
+	        }
+	    }
 	}
-	else {
-
-		Alert alertEmptyName =
-				new Alert(AlertType.WARNING);
-
-		alertEmptyName.setContentText(
-				"Please enter a toy name.");
-
-		alertEmptyName.showAndWait();
-	}
-}
-			
-		
-			
-			
-		}
-		else if(searchByType.isSelected()) {
-
-	int index = combobox.getSelectionModel().getSelectedIndex();
-
-	if(index != -1) {
-
-		int type = index + 1;
-
-		toyList.getItems().addAll(
-				controller.searchByType(type));
-
-		if (toyList.getItems().isEmpty()) {
-
-			Alert alertNoResults =
-					new Alert(AlertType.INFORMATION);
-
-			alertNoResults.setTitle("No Results");
-
-			alertNoResults.setContentText(
-					"No toys were found with that type.");
-
-			alertNoResults.showAndWait();
-		}
-	}
-	else {
-
-		Alert alertNoTypeSelected =
-				new Alert(AlertType.WARNING);
-
-		alertNoTypeSelected.setContentText(
-				"Please select a toy type.");
-
-		alertNoTypeSelected.showAndWait();
-	}
-}
 	
 	
 	/**
